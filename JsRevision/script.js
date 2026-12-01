@@ -2012,7 +2012,6 @@ console.log('Germany:',new Intl.NumberFormat('de-DE', options).format(num));
 console.log('India:   ',new Intl.NumberFormat('hi-IN', options).format(num));
 console.log(navigator.language, new Intl.NumberFormat(navigator.language).format(num));
 
-*/
 
 const ingredients = ['olives', 'spinach'];
 const pizzaTimer = setTimeout(
@@ -2036,3 +2035,12 @@ setInterval(function () {
   console.log(new Intl.DateTimeFormat(navigation.language, options).format(now));
 }, 1000);
 
+*/
+// Dom manipulation
+
+console.log(document.documentElement);
+console.log(document.head);
+console.log(document.body);
+
+document.querySelector('.header');
+document.querySelectorAll('.section');
