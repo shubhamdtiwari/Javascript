@@ -2044,3 +2044,12 @@ console.log(document.body);
 
 document.querySelector('.header');
 document.querySelectorAll('.section');
+
+// Creating and inserting elements
+// .insertAdjacentHTML
+
+const message = document.createElement('.div');
+message.classList.add('cookie-message');
+message.innerHTML = 'We use cookied for improved functionality and analytics. <button class= "btn btn--close-cookie">Got it! </button>';
+
+Headers.prepend(message);
