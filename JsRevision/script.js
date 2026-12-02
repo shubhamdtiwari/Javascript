@@ -2053,3 +2053,24 @@ message.classList.add('cookie-message');
 message.innerHTML = 'We use cookied for improved functionality and analytics. <button class= "btn btn--close-cookie">Got it! </button>';
 
 Headers.prepend(message);
+
+// for the upside of the web page
+header.prepend(message);
+
+/// for ow side of the web page
+header.append(message);
+
+//it insert it both place
+// header.append(message.cloneNode(true));
+
+// header.before(message);
+// header.after(message);
+
+// delete elements
+
+document
+  .querySelector('.btn--close-cookie')
+  .addEventListener('click', function () {
+    // message.remove();
+    message.parentElement.removeChild(message);
+  });
