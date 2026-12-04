@@ -2050,7 +2050,8 @@ document.querySelectorAll('.section');
 
 const message = document.createElement('.div');
 message.classList.add('cookie-message');
-message.innerHTML = 'We use cookied for improved functionality and analytics. <button class= "btn btn--close-cookie">Got it! </button>';
+message.innerHTML =
+  'We use cookied for improved functionality and analytics. <button class= "btn btn--close-cookie">Got it! </button>';
 
 Headers.prepend(message);
 
@@ -2075,7 +2076,7 @@ document
     message.parentElement.removeChild(message);
   });
 
-  // Lecture :- Styles, Attributes and Classes
+// Lecture :- Styles, Attributes and Classes
 
 message.style.background = '#37383d';
 message.style.width = '120%';
@@ -2089,7 +2090,7 @@ console.log(getComputedStyle(message).height);
 message.style.height =
   Number.parseFloat(getComputedStyle(message).height, 10) + 30 + 'px';
 
-  //use to change the color of selected document
+//use to change the color of selected document
 document.documentElement.style.setProperty('--color-primary', 'orangered');
 
 // attributes
@@ -2099,7 +2100,6 @@ console.log(logo.alt);
 console.log(logo.className);
 
 logo.alt = 'Beatiful minimalist logo';
-
 
 // Non-Standard
 console.log(logo.designer); // it gives undefined as it is not a property of images
@@ -2183,3 +2183,21 @@ const alertH1 = function (e) {
 };
 
 h1.addEventListener('mouseenter', alertH1);
+
+setTimeout(() => h1.removeEventListener('mouseenter', alertH1), 3000);
+
+// h1.onmouseenter = function (e) {
+//   alert('onmouseenter: Great! You are reading the heading :D');
+// };
+
+// Lecture :- Event propagation
+
+// rgb(255,255,255)
+
+const randomInt = (min, max) =>
+  Math.floor(Math.random() * (max - min + 1) + min);
+
+const randomColor = () =>
+  `rgb(${randomInt(0, 255)}, ${randomInt(0, 255)},${randomInt(0, 255)})`;
+
+console.log(randomColor(0, 255));
