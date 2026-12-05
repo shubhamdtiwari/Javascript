@@ -2201,3 +2201,15 @@ const randomColor = () =>
   `rgb(${randomInt(0, 255)}, ${randomInt(0, 255)},${randomInt(0, 255)})`;
 
 console.log(randomColor(0, 255));
+
+// here we can see the the bubbling phase
+
+document.querySelector('.nav__link').addEventListener('click', function (e) {
+  this.style.backgroundColor = randomColor();
+  console.log('LINK', e.target, e.currentTarget);
+  console.log(e.currentTarget === this);
+
+  /// stop propagation
+
+  // e.stopPropagation();
+});
