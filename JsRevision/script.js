@@ -2035,7 +2035,6 @@ setInterval(function () {
   console.log(new Intl.DateTimeFormat(navigation.language, options).format(now));
 }, 1000);
 
-*/
 // Dom manipulation
 
 console.log(document.documentElement);
@@ -2222,3 +2221,22 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
   this.style.backgroundColor = randomColor();
   console.log('CONTAINER', e.target, e.currentTarget);
 });
+
+*/
+
+// Constructor Function
+
+const Person = function(firstName, birthYear){
+  // Instance properties
+  this.firstName = firstName;
+  this.birthYear = birthYear;
+}
+
+const jonas = new Person('jonas', 1991);
+console.log(jonas);
+
+const matlida = new Person('Matilda', 2017);
+const jack = new Person('Jack', 1975);
+console.log(matlida, jack);
+
+console.log(jonas instanceof Person);;
