@@ -2226,11 +2226,11 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
 
 // Constructor Function
 
-const Person = function(firstName, birthYear){
+const Person = function (firstName, birthYear) {
   // Instance properties
   this.firstName = firstName;
   this.birthYear = birthYear;
-}
+};
 
 const jonas = new Person('jonas', 1991);
 console.log(jonas);
@@ -2239,4 +2239,14 @@ const matlida = new Person('Matilda', 2017);
 const jack = new Person('Jack', 1975);
 console.log(matlida, jack);
 
-console.log(jonas instanceof Person);;
+console.log(jonas instanceof Person);
+
+// Prototype
+console.log(Person.prototype);
+
+Person.prototype.calcAge = function () {
+  console.log(2037 - this.birthYear);
+};
+
+jonas.calcAge();
+jack.calcAge();
