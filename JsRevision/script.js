@@ -2257,3 +2257,8 @@ console.log(jonas.__proto__ === Person.prototype);
 console.log(Person.prototype.isPrototypeOf(jonas));
 console.log(Person.prototype.isPrototypeOf(jack));
 console.log(Person.prototype.isPrototypeOf(Person));
+
+//
+
+Person.prototype.species = 'Homo Sapiens';
+console.log(jonas.species, jack.species);
