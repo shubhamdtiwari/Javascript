@@ -272,7 +272,7 @@ function calcAverageHumanAge(ages) {
 }
 
 console.log(calcAverageHumanAge([5, 2, 4, 1, 15, 8, 3]));
-*/
+
 
 // challenge #3
 
@@ -347,3 +347,29 @@ console.log(dogsEatingOkay);
 
 //8
 
+*/
+
+// Object Oriented Programming (OOP)
+// Coding Challenge #1
+
+const Car = function (make, speed) {
+  this.make = make;
+  this.speed = speed;
+};
+
+Car.prototype.acceleate = function () {
+  console.log(this.speed + 10);
+};
+
+Car.prototype.brake = function () {
+  console.log(this.speed - 5);
+};
+
+const car1 = new Car("BMW", 120);
+const car2 = new Car("Mercedes", 95);
+console.log(car1);
+
+car1.acceleate();
+car2.acceleate();
+car1.brake();
+console.log(car1);
