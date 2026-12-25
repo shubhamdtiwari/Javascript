@@ -2222,7 +2222,7 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
   console.log('CONTAINER', e.target, e.currentTarget);
 });
 
-*/
+
 
 // Constructor Function
 
@@ -2279,3 +2279,40 @@ Array.prototype.unique = function () {
 };
 
 console.log(arr.unique());
+*/
+
+// ES6 class
+
+//class expression
+// const PersonCl = class{};
+
+// class decleration
+
+class PersonCl {
+  constructor(firstName, birthYear) {
+    this.firstName = firstName;
+    this.birthYear = birthYear;
+  }
+
+  // Methods will be added tp .prototype property
+  clacAge() {
+    console.log(2037 - this.birthYear);
+  }
+
+  greet() {
+  console.log(`Hey ${this.firstName}`);
+
+  }
+}
+
+const shubh = new PersonCl('shubham', 2000);
+console.log(shubh);
+shubh.clacAge();
+
+console.log(shubh.__proto__ === PersonCl.prototype);
+
+// PersonCl.prototype.greet = function() {
+//   console.log(`Hey ${this.firstName}`);
+// };
+
+shubh.greet();
