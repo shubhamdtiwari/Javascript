@@ -2231,7 +2231,7 @@ const Person = function (firstName, birthYear) {
   this.firstName = firstName;
   this.birthYear = birthYear;
 };
-
+console.log(Person.prototype);
 const jonas = new Person('jonas', 1991);
 console.log(jonas);
 
@@ -2252,6 +2252,7 @@ jonas.calcAge();
 jack.calcAge();
 
 console.log(jonas.__proto__);
+// console.log(jonas.prototype);
 console.log(jonas.__proto__ === Person.prototype);
 
 console.log(Person.prototype.isPrototypeOf(jonas));
@@ -2262,3 +2263,19 @@ console.log(Person.prototype.isPrototypeOf(Person));
 
 Person.prototype.species = 'Homo Sapiens';
 console.log(jonas.species, jack.species);
+
+console.log(jonas.__proto__);
+console.log(jonas.__proto__.__proto__);
+console.log(jonas.__proto__.__proto__.__proto__);
+
+console.dir(Person.prototype.constructor);
+
+const arr = [3, 5, 5, 6, 6, 8, 9, 9];
+console.log(arr.__proto__);
+console.log(arr.__proto__ === Array.prototype);
+
+Array.prototype.unique = function () {
+  return [...new Set(this)];
+};
+
+console.log(arr.unique());
