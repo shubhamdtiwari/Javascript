@@ -2294,6 +2294,7 @@ class PersonCl {
     this.birthYear = birthYear;
   }
 
+  //instance method
   // Methods will be added tp .prototype property
   clacAge() {
     console.log(2037 - this.birthYear);
@@ -2308,14 +2309,21 @@ class PersonCl {
 
   set fullName(name) {
     console.log(name);
-    if (name.includes(' ')) this._firstName = name;
+    if (name.includes(' ')) this._fullName = name;
     else alert(`${name} is not a full name!`);
   }
 
   get fullName() {
     return this._fullName;
   }
+
+  // Static method
+  static hey() {
+    console.log('Hey there 👋');
+    console.log(this);
+  }
 }
+PersonCl.hey();
 
 const shubh = new PersonCl('shubham tiwari', 2000);
 console.log(shubh);
@@ -2351,3 +2359,4 @@ console.log(account.latest);
 
 account.latest = 30;
 console.log(account.movements);
+
