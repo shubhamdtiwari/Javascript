@@ -2359,7 +2359,7 @@ console.log(account.latest);
 
 account.latest = 30;
 console.log(account.movements);
-*/
+
 
 // Object.create
 const PersonProto = {
@@ -2387,3 +2387,44 @@ console.log(steven.__proto__);
 const sarah = Object.create(PersonProto);
 sarah.init('Sarah', 1979);
 sarah.calcAge();
+*/
+
+/////////////////////////////
+// Inheritance between "classes": Constructor Functions
+
+const Person = function(firstName, birthYear){
+  this.firstName = firstName;
+  this.birthYear = birthYear;
+};
+
+Person.prototype.calcAge = function() {
+  console.log(2037 - this.birthYear);
+};
+
+// console.log(Person.prototype);
+
+const Student = function(firstName, birthYear, course){
+  // this.firstName = firstName;
+  // this.birthYear = birthYear;
+  Person.call(this, firstName, birthYear)
+  this.course = course;
+
+};
+
+// linking prototypes
+Student.prototype = Object.create(Person.prototype);
+
+Student.prototype.introduce= function() {
+  console.log(`My name is ${this.firstName} and I study ${this.course}`);
+};
+
+const mike = new Student('Mike', 2020, 'Computer Science');
+mike.introduce();
+mike.calcAge();
+
+Student.prototype.constructor = Student;
+
+console.log(mike.__proto__);
+console.log(mike.__proto__.__proto__);
+
+console.dir(Student.prototype.constructor);
