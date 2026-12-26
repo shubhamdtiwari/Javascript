@@ -2279,7 +2279,7 @@ Array.prototype.unique = function () {
 };
 
 console.log(arr.unique());
-*/
+
 
 // ES6 class
 
@@ -2359,4 +2359,31 @@ console.log(account.latest);
 
 account.latest = 30;
 console.log(account.movements);
+*/
 
+// Object.create
+const PersonProto = {
+  calcAge() {
+    console.log(2037 - this.birthYear);
+  },
+
+  init(firstName, birthYear) {
+    this.firstName = firstName;
+    this.birthYear = birthYear;
+  },
+};
+
+const steven = Object.create(PersonProto);
+
+steven.name = 'Steven';
+steven.birthYear = 2002;
+steven.calcAge();
+// console.log(PersonProto.prototype);
+console.log(steven.__proto__ === PersonProto);
+
+console.log(typeof PersonProto);
+console.log(steven.__proto__);
+
+const sarah = Object.create(PersonProto);
+sarah.init('Sarah', 1979);
+sarah.calcAge();
