@@ -377,23 +377,29 @@ console.log(car1);
 // Coding Challenge #2
 
 class CarCl {
-  constructor(name, speed){
+  constructor(name, speed) {
     this.speed = speed;
     this.name = name;
   }
 
   acceleate() {
-    console.log(this.speed + 10);
-  };
+    this.speed += 10;
+    console.log(`${this.name} is going at ${this.speed} km/h`);
+  }
 
   brake() {
-    console.log(this.speed - 5);
-  };
-  get speedUS(){
+    this.speed -= 5;
+    console.log(`${this.name} is going at ${this.speed} km/h`);
+  }
+  get speedUS() {
     return this.speed / 1.6;
   }
 
-  set speedUS(speed){
+  set speedUS(speed) {
     this.speed = speed * 1.6;
   }
 }
+
+const ford = new CarCl("Ford", 120);
+console.log(ford.speedUS);
+ford.acceleate();
