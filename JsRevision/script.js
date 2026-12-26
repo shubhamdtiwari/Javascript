@@ -2289,8 +2289,8 @@ console.log(arr.unique());
 // class decleration
 
 class PersonCl {
-  constructor(firstName, birthYear) {
-    this.firstName = firstName;
+  constructor(fullName, birthYear) {
+    this.fullName = fullName;
     this.birthYear = birthYear;
   }
 
@@ -2300,12 +2300,24 @@ class PersonCl {
   }
 
   greet() {
-  console.log(`Hey ${this.firstName}`);
+    console.log(`Hey ${this.fullName}`);
+  }
+  get age() {
+    return 2037 - this.birthYear;
+  }
 
+  set fullName(name) {
+    console.log(name);
+    if (name.includes(' ')) this._firstName = name;
+    else alert(`${name} is not a full name!`);
+  }
+
+  get fullName() {
+    return this._fullName;
   }
 }
 
-const shubh = new PersonCl('shubham', 2000);
+const shubh = new PersonCl('shubham tiwari', 2000);
 console.log(shubh);
 shubh.clacAge();
 
@@ -2315,4 +2327,27 @@ console.log(shubh.__proto__ === PersonCl.prototype);
 //   console.log(`Hey ${this.firstName}`);
 // };
 
+
 shubh.greet();
+
+// Setter and getter
+
+const account = {
+  owner: 'Jonas',
+  movements: [100, 30, 203, 300],
+
+  get latest() {
+    return this.movements.slice(-1).pop();
+  },
+
+  set latest(mov){
+    this.movements.push(mov);
+  },
+
+  
+}
+
+console.log(account.latest);
+
+account.latest = 30;
+console.log(account.movements);
