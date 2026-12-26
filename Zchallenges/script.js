@@ -373,3 +373,27 @@ car1.acceleate();
 car2.acceleate();
 car1.brake();
 console.log(car1);
+
+// Coding Challenge #2
+
+class CarCl {
+  constructor(name, speed){
+    this.speed = speed;
+    this.name = name;
+  }
+
+  acceleate() {
+    console.log(this.speed + 10);
+  };
+
+  brake() {
+    console.log(this.speed - 5);
+  };
+  get speedUS(){
+    return this.speed / 1.6;
+  }
+
+  set speedUS(speed){
+    this.speed = speed * 1.6;
+  }
+}
