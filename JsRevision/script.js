@@ -2387,7 +2387,7 @@ console.log(steven.__proto__);
 const sarah = Object.create(PersonProto);
 sarah.init('Sarah', 1979);
 sarah.calcAge();
-*/
+
 
 /////////////////////////////
 // Inheritance between "classes": Constructor Functions
@@ -2428,3 +2428,58 @@ console.log(mike.__proto__);
 console.log(mike.__proto__.__proto__);
 
 console.dir(Student.prototype.constructor);
+*/
+
+////////////////////////////////
+// Inheritence Between "Classes": ES6 Classes
+
+class PersonCl {
+  constructor(fullName, birthYear) {
+    this.fullName = fullName;
+    this.birthYear = birthYear;
+  }
+
+  //instance method
+  // Methods will be added tp .prototype property
+  clacAge() {
+    console.log(2037 - this.birthYear);
+  }
+
+  greet() {
+    console.log(`Hey ${this.fullName}`);
+  }
+  get age() {
+    return 2037 - this.birthYear;
+  }
+
+  set fullName(name) {
+    // console.log(name);
+    if (name.includes(' ')) this._fullName = name;
+    else alert(`${name} is not a full name!`);
+  }
+
+  get fullName() {
+    return this._fullName;
+  }
+
+  // Static method
+  static hey() {
+    console.log('Hey there 👋');
+    console.log(this);
+  }
+}
+
+class StudentCl extends PersonCl {
+  constructor(fullName, birthYear, course) {
+    // Always needs to happen first!
+    super(fullName, birthYear);
+    this.course = course;
+  }
+
+  introduce() {
+    console.log(`My name is ${this.fullName} and I study ${this.course}`);
+  }
+}
+const shubh = new StudentCl('Shubham Tiwari', 2002, 'Computer Science');
+shubh.introduce();
+shubh.clacAge();
