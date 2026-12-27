@@ -2483,7 +2483,7 @@ class StudentCl extends PersonCl {
 const shubh = new StudentCl('Shubham Tiwari', 2002, 'Computer Science');
 shubh.introduce();
 shubh.clacAge();
-*/
+
 ////////////////////////////////////
 // Inheritence Between "Classes": Object.create
 
@@ -2513,3 +2513,42 @@ StudentProto.introduction = function () {
 const jay = Object.create(StudentProto);
 jay.init('Jay', 2010, 'Computer Science');
 jay.introduce();
+*/
+//////////////////////////////
+// Encapsulation: Private Class Fields and Methods
+
+class Account {
+  locale = navigator.locale;
+  bank = 'Bankist';
+  #movements = [];
+  #pin;
+
+  constructor(owner, currency, pin) {
+    this.owner = owner;
+    this.currency = currency;
+    this.#pin = pin;
+    // this.locale = navigator.locale;
+    // this.movements = [];
+  }
+
+  deposite(val) {
+    this.#movements.push(val);
+  }
+
+  withdraw(val) {
+    this.deposite(-val);
+  }
+}
+
+const acc1 = new Account('Jonas', 'EUR', 1111);
+
+// acc1.movements.push(260);
+// acc1.movements.push(-60);
+
+acc1.deposite(289);
+acc1.withdraw(100);
+
+console.log(acc1);
+
+
+
