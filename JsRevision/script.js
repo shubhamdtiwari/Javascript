@@ -2506,7 +2506,10 @@ StudentProto.init = function (firstName, birthYear, course) {
   this.course = course;
 };
 
-StudentProto.introduction;
+StudentProto.introduction = function () {
+  console.log(`My name is ${this.firstName} and I have study ${this.course}`);
+};
 
 const jay = Object.create(StudentProto);
 jay.init('Jay', 2010, 'Computer Science');
+jay.introduce();
