@@ -2428,7 +2428,7 @@ console.log(mike.__proto__);
 console.log(mike.__proto__.__proto__);
 
 console.dir(Student.prototype.constructor);
-*/
+
 
 ////////////////////////////////
 // Inheritence Between "Classes": ES6 Classes
@@ -2483,3 +2483,19 @@ class StudentCl extends PersonCl {
 const shubh = new StudentCl('Shubham Tiwari', 2002, 'Computer Science');
 shubh.introduce();
 shubh.clacAge();
+*/
+////////////////////////////////////
+// Inheritence Between "Classes": Object.create
+
+const PersonProto = {
+  clacAge() {
+    console.log(2037 - this.birthYear);
+  },
+
+  init(firstName, birthYear){
+    this.firstName = firstName;
+    this.birthYear = birthYear;
+  },
+};
+
+const steven = Object.create(PersonProto);
