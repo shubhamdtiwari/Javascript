@@ -2538,6 +2538,17 @@ class Account {
   withdraw(val) {
     this.deposite(-val);
   }
+
+  approveLoan(val) {
+    return true;
+  }
+
+  requestLoan(val) {
+    if (this.approveLoan(val)) {
+      this.deposite(val);
+      console.log(`Loan approved`);
+    }
+  }
 }
 
 const acc1 = new Account('Jonas', 'EUR', 1111);
