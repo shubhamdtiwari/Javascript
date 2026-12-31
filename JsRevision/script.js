@@ -2533,33 +2533,36 @@ class Account {
 
   deposite(val) {
     this.#movements.push(val);
+    return this;
   }
 
   withdraw(val) {
     this.deposite(-val);
+    return this;
   }
 
-  approveLoan(val) {
+  #approveLoan(val) {
     return true;
   }
 
   requestLoan(val) {
-    if (this.approveLoan(val)) {
+    if (this.#approveLoan(val)) {
       this.deposite(val);
       console.log(`Loan approved`);
     }
+    return this;
   }
 }
 
 const acc1 = new Account('Jonas', 'EUR', 1111);
 
-// acc1.movements.push(260);
+// acc1.#movements = [];
 // acc1.movements.push(-60);
 
 acc1.deposite(289);
 acc1.withdraw(100);
 
+
+acc1.deposite(300).withdraw(100).withdraw(100).requestLoan(2000).withdraw(500);
+
 console.log(acc1);
-
-
-
