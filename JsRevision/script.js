@@ -2566,3 +2566,5 @@ acc1.withdraw(100);
 acc1.deposite(300).withdraw(100).withdraw(100).requestLoan(2000).withdraw(500);
 
 console.log(acc1);
+
+

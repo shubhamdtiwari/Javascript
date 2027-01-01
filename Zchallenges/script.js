@@ -387,11 +387,14 @@ class CarCl {
   acceleate() {
     this.speed += 10;
     console.log(`${this.name} is going at ${this.speed} km/h`);
+    return this;
   }
 
   brake() {
     this.speed -= 5;
     console.log(`${this.name} is going at ${this.speed} km/h`);
+    return this;
+
   }
   get speedUS() {
     return this.speed / 1.6;
@@ -429,3 +432,32 @@ EV.prototype.acceleate = function(){
 const tesla = new EV('Tesla', 120, 23);
 tesla.brake();
 tesla.acceleate();
+
+// Challenge #4
+
+class EVCL extends CarCl{
+  #charge;
+
+  constructor(make, speed, charge){
+    super(make, speed);
+    this.#charge = charge;
+  }
+
+  chargeBattery(chargeTo){
+    this.#charge = chargeTo;
+    return this;
+
+  }
+
+  accelerate(){
+    this.speed += 20;
+    this.#charge--;
+    console.log(`${this.make} is going at ${this.speed}, with a charge of ${this.#charge}`);
+    return this;
+
+  }
+}
+
+const rivian = new EVCL('Rivian', 120, 23);
+
+rivian.accelerate().accelerate().accelerate().brake().chargeBattery(50).accelerate();
